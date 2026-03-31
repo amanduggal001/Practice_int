@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-cicd-service
+  labels:
+    app: fastapi-cicd
+spec:
+  type: NodePort          # Use LoadBalancer if on cloud (EKS/GKE/AKS)
+  selector:
+    app: fastapi-cicd
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+      nodePort: 30080     # Access via http://<node-ip>:30080
